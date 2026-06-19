@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DynamicFlow Visualizer</title>
+    <meta name="description" content="Visualizer untuk struktur data Stack dan Queue.">
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Header -->
+        <header>
+            <h1>DynamicFlow Visualizer</h1>
+            <p>Interactive Data Structure Learning (Stack & Queue)</p>
+        </header>
+
+        <div class="main-content">
+            <!-- Sidebar / Controls -->
+            <aside class="sidebar glass-panel">
+                <div class="control-group">
+                    <label for="data-structure">Struktur Data</label>
+                    <select id="data-structure">
+                        <option value="stack">Stack (LIFO)</option>
+                        <option value="queue">Queue (FIFO)</option>
+                    </select>
+                </div>
+
+                <div class="control-group">
+                    <label for="input-value">Input Nilai</label>
+                    <input type="text" id="input-value" placeholder="Masukkan angka/teks" />
+                </div>
+
+                <div class="action-buttons">
+                    <button id="btn-add" class="btn btn-primary">Push / Enqueue</button>
+                    <button id="btn-remove" class="btn btn-danger">Pop / Dequeue</button>
+                </div>
+
+                <div class="control-group">
+                    <div class="toggle-container">
+                        <label for="step-mode">Step-by-Step Mode</label>
+                        <label class="switch">
+                            <input type="checkbox" id="step-mode">
+                            <span class="slider round"></span>
+                        </label>
+                    </div>
+                </div>
+
+                <div class="control-group" id="step-controls" style="display: none;">
+                    <button id="btn-next-step" class="btn btn-secondary">Next Step</button>
+                </div>
+
+                <div class="control-group">
+                    <label for="speed-slider">Kecepatan Animasi</label>
+                    <input type="range" id="speed-slider" min="1" max="100" value="50">
+                </div>
+            </aside>
+
+            <!-- Visualizer Area -->
+            <main class="visualizer-area glass-panel">
+                <div class="visualizer-header">
+                    <h2 id="visualizer-title">Stack Visualizer</h2>
+                </div>
+                <div id="visualizer-container" class="container-stack">
+                    <!-- Elements will be dynamically inserted here -->
+                </div>
+            </main>
+
+            <!-- Instruction Panel -->
+            <aside class="instruction-panel glass-panel">
+                <h2>Panel Instruksi Real-time</h2>
+                <div id="code-snippet" class="code-snippet">
+                    // Instruksi akan muncul di sini
+                </div>
+                <div class="status-message" id="status-message">
+                    Ready.
+                </div>
+            </aside>
+        </div>
+    </div>
+    <script type="module" src="src/main.js"></script>
+</body>
+</html>
